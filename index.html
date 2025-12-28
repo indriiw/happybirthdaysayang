@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kapandi Sayaang</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000033, #000000); /* Gradient gelap navy ke hitam kebiruan untuk nuansa malam cinematic */
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        /* Overlay gelap transparan untuk membuat teks nyaman dibaca */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3); /* Overlay transparan */
+            z-index: -1;
+        }
+        /* Layar pembuka */
+        .opening-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000033, #000000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 1s ease-out;
+        }
+        .opening-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .opening-screen button {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+        }
+        .opening-screen button:hover {
+            background: #ff1493;
+        }
+        header {
+            text-align: center;
+            margin: 20px 0;
+            opacity: 0;
+            animation: fadeIn 2s ease-out forwards;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-family: 'Courier New', monospace;
+        }
+        .message {
+            max-width: 800px;
+            margin: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1); /* Semi-transparan untuk nuansa emosional */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            font-size: 1.2em;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .paragraph {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .paragraph.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .gallery {
+            display: flex;
+            justify-content: center;
+            margin: 20px;
+        }
+        .gallery img {
+            width: 300px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .gallery img.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .controls {
+            margin: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 1em;
+            background: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+        audio {
+            display: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            .message {
+                font-size: 1em;
+                padding: 15px;
+            }
+            .gallery img {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Layar pembuka: Ini adalah bagian awal yang muncul saat halaman dibuka. Tombol "Kapandi Buka Ini" akan memulai animasi. -->
+    <div class="opening-screen" id="openingScreen">
+        <button onclick="startWebsite()">Kapandi Buka Ini</button>
+    </div>
+    
+    <header>
+        <h1>Happy Birthday Kapandi Sayaang</h1>
+    </header>
+    
+    <!-- Bagian teks ucapan: Ganti paragraf di bawah ini dengan ucapan ulang tahun Anda. Setiap <p class="paragraph"> adalah satu paragraf yang akan muncul satu per satu. -->
+    <div class="message">
+        <p class="paragraph"> Almost 2 tahunan, mungkin. 29 desember bukan lagi hari biasa buatku.
+Almost 2 tahunan jugaa aku sering bertanya-tanya, berapa banyak hal yang kapandi simpan sendiri. Senyum yang kapandi pilih untuk ditunjukkan, dan lelah yang kapandi putuskan untuk tidak diceritakan..</p>
+        <p class="paragraph"> Ada bagian dari dirimu yang selalu ingin aku jaga dalam diam kak. Bukan untuk diperbaiki, bukan untuk diubah. Hanya untuk ditemani. Karena aku belajar, tidak semua pertanyaan butuh jawaban. Kadang, cukup ada seseorang yang tidak pergi. kapandiii, soba ni iru yo.. hehe..</p>
+        <p class="paragraph"> Di hari kapandi bertambah satu usia, aku tidak ingin mengucapkan hal-hal besar. Aku hanya ingin kapandi tahu, having you in my life is a blessing.</p>
+        <p class="paragraph"> Aku ga tahu akan sejauh apa perjalananmu nanti. Tapi aku berharap, di setiap hari yang terasa sepi, kamu tahu bahwa ada kehangatan kecil yang selalu menunggumu. Di kenangan-kenangan sederhana. Di doa-doa yang tidak bersuara. koko ni kaette kite. azeek😭</p>
+        <p class="paragraph"> Selamat bertambah usia.
+Semoga dihidup yang singkat ini kapandi diberi waktu dan umur yang panjang untuk membahagiakan keluarga, orang-orang yang sayang sama kakak dan juga membahagiakan diri sendiri.
+Semoga selalu dilimpahkan keberkahan, kesehatan, kewarasan, kekayaan, kegantengan, dan kesabaran dari Allah.</p>
+        <p class="paragraph"> Kapandi ga perlu takut, as long as I exist, akan selalu ada orang yang selalu sayang kapandi.
+mau kapandi berubah jadi apapun, jadi kodok, lele, kuda lumping, cicak pirang, apapun ituu i love you.
+daisuki da yoooooo - as always. </p>
+    </div>
+    
+    <!-- Galeri foto: Ganti src="foto1.jpg" dengan nama file foto Anda jika perlu. Pastikan foto1.jpg ada di folder yang sama dengan index.html. -->
+    <div class="gallery">
+        <img src="foto1.jpg" alt="Foto Kenangan">
+    </div>
+    
+    <div class="controls">
+        <button onclick="playMusic()">Play Musik</button>
+        <button onclick="pauseMusic()">Pause Musik</button>
+    </div>
+    
+    <!-- Bagian musik: Ganti src="musik.mp3" dengan nama file musik Anda jika berbeda. Pastikan musik.mp3 ada di folder yang sama dengan index.html. -->
+    <audio id="bgMusic" src="musik.mp3" preload="auto"></audio>
+    
+    <script>
+        // Fungsi untuk memulai website setelah tombol diklik
+        function startWebsite() {
+            const openingScreen = document.getElementById('openingScreen');
+            const audio = document.getElementById('bgMusic');
+            const paragraphs = document.querySelectorAll('.paragraph');
+            const image = document.querySelector('.gallery img');
+            
+            // Play musik otomatis
+            audio.play();
+            
+            // Sembunyikan layar pembuka dengan fade
+            openingScreen.classList.add('hidden');
+            
+            // Mulai animasi paragraf satu per satu
+            paragraphs.forEach((p, index) => {
+                setTimeout(() => {
+                    p.classList.add('show');
+                }, index * 2000); // Delay 2 detik per paragraf
+            });
+            
+            // Animasi foto setelah paragraf terakhir
+            setTimeout(() => {
+                image.classList.add('show');
+            }, paragraphs.length * 2000 + 1000); // Tunggu paragraf selesai
+        }
+        
+        // Fungsi untuk play dan pause musik
+        function playMusic() {
+            document.getElementById('bgMusic').play();
+        }
+        
+        function pauseMusic() {
+            document.getElementById('bgMusic').pause();
+        }
+    </script>
+</body>
+</html>
